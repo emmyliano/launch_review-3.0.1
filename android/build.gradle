@@ -1,0 +1,37 @@
+group 'com.iyaffle.launchreview'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    repositories {
+        google()
+        jcenter()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.0'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.iyaffle.launchreview" // ✅ ADDED
+    compileSdkVersion 35                // ✅ UPDATED
+
+    defaultConfig {
+        minSdkVersion 23  // ✅ UPDATED
+        targetSdkVersion 35              // ✅ ADDED
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+}
